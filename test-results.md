@@ -23,3 +23,12 @@
 - Todos os tempos de resposta ficaram abaixo do limite de 2.000 ms definido nos scripts.
 - O cenário negativo (CT-API-03) confirmou que a API responde 404 com mensagem de erro para IDs inexistentes, sem expor detalhes internos.
 - Como a escrita é simulada, uma consulta posterior ao POST/PUT/DELETE não reflete a alteração — comportamento esperado e documentado da DummyJSON.
+
+## Execução automatizada da coleção (Newman)
+
+Em 29/12/2026 a coleção completa foi executada de forma automatizada com Newman (executor de coleções do Postman):
+
+- **Requisições executadas:** 7, **falhas:** 0
+- **Validações automatizadas (assertions):** 24, **falhas:** 0
+- **Tempo médio de resposta:** 395 ms (mín. 147 ms, máx. 804 ms)
+- **Duração total da execução:** 2,9 s

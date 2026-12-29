@@ -2,6 +2,10 @@
 
 Projeto de testes de API REST com Postman: cenários positivos e negativos, scripts de validação automatizados nas respostas e registro dos resultados de execução.
 
+## Sobre este projeto
+
+Testes de API fazem parte do meu dia a dia, em projetos do setor financeiro. Montei este projeto para mostrar como trabalho: não valido apenas o status da resposta, mas a estrutura, os tipos e a regra de negócio por trás dela — inclusive cenários negativos, que muita gente esquece.
+
 ## Objetivo
 
 Demonstrar, de forma prática e reproduzível, como valido APIs REST:
