@@ -1,54 +1,25 @@
-# Resultados dos Testes de API
+# Resultados da execução — API de produtos (DummyJSON)
 
-## 1. Ambiente
+- **Data da execução:** 29/12/2026
+- **Ambiente:** API pública DummyJSON (`https://dummyjson.com`)
+- **Ferramenta:** Postman, com scripts de validação automatizados (`pm.test`) em cada requisição
 
-- **API:** DummyJSON
-- **URL base:** https://dummyjson.com
-- **Ferramenta:** Postman Lightweight API Client
-- **Data das execuções:** outubro de 2026
+> As operações de escrita (POST, PUT e DELETE) são simuladas pela DummyJSON e não persistem dados. Os resultados abaixo validam o contrato das respostas.
 
-## 2. Resumo das execuções
+| Caso | Cenário | Resultado obtido | Status |
+| --- | --- | --- | --- |
+| CT-API-01 | `GET /products` — listar produtos | 200, lista retornada com produtos, total, skip e limit | ✅ Passou |
+| CT-API-02 | `GET /products/1` — consultar por ID | 200, produto retornado com campos e tipos corretos | ✅ Passou |
+| CT-API-03 | `GET /products/9999` — produto inexistente | 404 com mensagem de erro, conforme esperado | ✅ Passou |
+| CT-API-04 | `GET /products/search?q=phone` — busca | 200, busca retornou produtos relacionados ao termo | ✅ Passou |
+| CT-API-05 | `POST /products/add` — criar produto (simulado) | 201, produto criado retornado com os dados enviados | ✅ Passou |
+| CT-API-06 | `PUT /products/1` — atualizar produto (simulado) | 200, campos atualizados na resposta | ✅ Passou |
+| CT-API-07 | `DELETE /products/1` — excluir produto (simulado) | 200, resposta com marcação de exclusão | ✅ Passou |
 
-| ID | Cenário | Status HTTP observado | Verificações aprovadas | Resultado |
-|---|---|---|---|---|
-| API-001 | Consultar lista de produtos | 200 OK | 4/4 | Aprovado |
-| API-002 | Consultar produto por ID | 200 OK | 4/4 | Aprovado |
-| API-003 | Consultar produto inexistente | 404 Not Found | 3/3 | Aprovado |
+**Resumo:** 7 casos executados, 7 aprovados, 0 falhas.
 
-## 3. Evidências e validações
+## Observações
 
-### API-001 — Listar produtos
-
-- Verificação do status HTTP 200.
-- Verificação do formato JSON.
-- Verificação da existência e do tipo da lista `products`.
-- Verificação dos campos numéricos `total`, `skip` e `limit`.
-- Resultado observado: 4 de 4 verificações aprovadas.
-
-### API-002 — Consultar produto por ID
-
-- Verificação do status HTTP 200.
-- Validação de que o ID retornado é 1.
-- Validação de que o título é um texto não vazio.
-- Validação de que o preço é numérico.
-- Resultado observado: 4 de 4 verificações aprovadas.
-
-### API-003 — Consultar produto inexistente
-
-- Verificação do status HTTP 404.
-- Verificação da existência de uma mensagem de erro.
-- Validação de que a mensagem é um texto não vazio.
-- Resultado observado: 3 de 3 verificações aprovadas.
-
-## 4. Conclusão
-
-Os três cenários executados atenderam às respectivas verificações automatizadas.
-
-Os resultados se referem às execuções registradas no Postman e não representam uma garantia de comportamento em todas as condições ou ambientes.
-
-## 5. Próximas etapas
-
-- Executar testes adicionais de contrato e tipos de dados.
-- Organizar as requisições e os scripts em uma coleção Postman.
-- Registrar evidências das execuções.
-- Avaliar cenários adicionais de tratamento de erros.
+- Todos os tempos de resposta ficaram abaixo do limite de 2.000 ms definido nos scripts.
+- O cenário negativo (CT-API-03) confirmou que a API responde 404 com mensagem de erro para IDs inexistentes, sem expor detalhes internos.
+- Como a escrita é simulada, uma consulta posterior ao POST/PUT/DELETE não reflete a alteração — comportamento esperado e documentado da DummyJSON.

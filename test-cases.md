@@ -1,41 +1,86 @@
-# Casos de Teste — API de Produtos
+# Casos de teste — API de produtos (DummyJSON)
 
-## 1. Objetivo
+Base: `https://dummyjson.com` (variável `{{baseUrl}}` no Postman).
+Observação: as operações de escrita são simuladas pela DummyJSON e não persistem dados; a validação é sobre o contrato da resposta.
 
-Validar o comportamento de uma API REST de produtos por meio de cenários positivos e negativos.
+---
 
-## 2. Ambiente de teste
+## CT-API-01 — Listar produtos
 
-- **API:** DummyJSON
-- **URL base:** https://dummyjson.com
-- **Recurso:** `/products`
-- **Documentação:** https://dummyjson.com/docs/products
-- **Ferramenta de execução:** Postman
+- **Objetivo:** validar que a listagem retorna produtos com a estrutura esperada.
+- **Pré-condições:** API disponível.
+- **Passos:**
+  1. Enviar `GET {{baseUrl}}/products`.
+- **Resultado esperado:**
+  - Status `200`;
+  - tempo de resposta inferior a 2.000 ms;
+  - corpo JSON com `products` (array não vazio), `total`, `skip` e `limit`;
+  - cada produto com `id` (número), `title` (texto) e `price` (número).
 
-## 3. Casos de teste
+## CT-API-02 — Consultar produto por ID existente
 
-| ID | Cenário | Requisição | Resultado esperado |
-|---|---|---|---|
-| API-001 | Consultar lista de produtos | GET `/products` | HTTP 200; lista de produtos e campos de paginação presentes |
-| API-002 | Consultar produto existente | GET `/products/1` | HTTP 200; produto retornado com ID 1 |
-| API-003 | Consultar produto inexistente | GET `/products/999999` | HTTP 404 e resposta de erro |
-| API-004 | Validar tipos de dados | GET `/products/1` | ID numérico, título textual e preço numérico |
-| API-005 | Buscar produtos por termo | GET `/products/search?q=phone` | HTTP 200 e estrutura de resposta válida |
+- **Objetivo:** validar a consulta individual e os tipos dos campos.
+- **Pré-condições:** existir produto com ID 1.
+- **Passos:**
+  1. Enviar `GET {{baseUrl}}/products/1`.
+- **Resultado esperado:**
+  - Status `200`;
+  - `id` igual a 1;
+  - `title`, `description` e `category` como texto;
+  - `price` e `rating` como número;
+  - `stock` como número inteiro maior ou igual a zero.
 
-## 4. Critérios de validação
+## CT-API-03 — Consultar produto inexistente (cenário negativo)
 
-- Código de status HTTP.
-- Estrutura e conteúdo do JSON.
-- Presença dos campos esperados.
-- Tipos de dados.
-- Mensagens de erro e tratamento de recursos inexistentes.
+- **Objetivo:** validar o tratamento de erro para recurso que não existe.
+- **Pré-condições:** não existir produto com ID 9999.
+- **Passos:**
+  1. Enviar `GET {{baseUrl}}/products/9999`.
+- **Resultado esperado:**
+  - Status `404`;
+  - corpo JSON com mensagem de erro (`message`).
 
-## 5. Execução e evidências
+## CT-API-04 — Buscar produtos por termo
 
-Os casos serão executados no Postman. Os resultados reais, incluindo aprovações, falhas e eventuais divergências, serão registrados após a execução.
+- **Objetivo:** validar que a busca retorna apenas itens relacionados ao termo.
+- **Pré-condições:** API disponível.
+- **Passos:**
+  1. Enviar `GET {{baseUrl}}/products/search?q=phone`.
+- **Resultado esperado:**
+  - Status `200`;
+  - `products` como array;
+  - `total` maior que zero;
+  - títulos dos resultados relacionados ao termo buscado.
 
-**Observação:** os resultados esperados devem ser confirmados na documentação e na execução da API. A DummyJSON é uma API de demonstração; operações de escrita podem ser simuladas.
+## CT-API-05 — Criar produto (escrita simulada)
 
-## 6. Status
+- **Objetivo:** validar a criação e o retorno dos dados enviados.
+- **Pré-condições:** API disponível.
+- **Passos:**
+  1. Enviar `POST {{baseUrl}}/products/add` com corpo JSON contendo `title`, `price`, `stock` e `category`.
+- **Resultado esperado:**
+  - Status `201`;
+  - resposta com `id` gerado;
+  - `title` e `price` iguais aos enviados.
 
-Em desenvolvimento.
+## CT-API-06 — Atualizar produto (escrita simulada)
+
+- **Objetivo:** validar a atualização parcial de um produto.
+- **Pré-condições:** existir produto com ID 1.
+- **Passos:**
+  1. Enviar `PUT {{baseUrl}}/products/1` com novo `title` e novo `price`.
+- **Resultado esperado:**
+  - Status `200`;
+  - `id` igual a 1;
+  - `title` e `price` atualizados na resposta.
+
+## CT-API-07 — Excluir produto (escrita simulada)
+
+- **Objetivo:** validar a exclusão e a marcação retornada pela API.
+- **Pré-condições:** existir produto com ID 1.
+- **Passos:**
+  1. Enviar `DELETE {{baseUrl}}/products/1`.
+- **Resultado esperado:**
+  - Status `200`;
+  - `isDeleted` igual a `true`;
+  - `deletedOn` preenchido com a data/hora da exclusão.
